@@ -24,10 +24,10 @@ export default function SignatureSauceSection() {
           />
         </div>
         <h3 className="font-display text-xl font-bold text-text-dark md:text-2xl">
-          Η Σως Πέτρος
+          {siteConfig.history.sauce.title}
         </h3>
         <p className="mt-2 font-sans text-sm italic text-text-dark/85">
-          Το ξεχωριστό συνοδευτικό που απογειώνει τη γεύση!
+          {siteConfig.history.sauce.text}
         </p>
       </div>
     </motion.aside>
