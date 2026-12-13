@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import SignatureSauceSection from "@/components/SignatureSauceSection";
 import { siteConfig } from "@/lib/site-config";
 
 export default function HistorySection() {
@@ -56,17 +55,14 @@ export default function HistorySection() {
             ))}
           </div>
 
-          <div className="mt-8 space-y-4 border-t border-text-dark/15 pt-6">
-            <div>
-              <h3 className="font-display text-xl font-bold text-text-dark">
-                {history.lemonato.title}
-              </h3>
-              <p className="mt-2 font-sans text-sm leading-relaxed text-text-dark md:text-base">
-                {history.lemonato.text}
-              </p>
-            </div>
-            <SignatureSauceSection />
-          </div>
+          <Image
+            id="sos-petros"
+            src="/images/history-lemon-sauce.png"
+            alt="Το μυστικό λεμονάτο και η Σως Πέτρος"
+            width={819}
+            height={409}
+            className="mt-8 h-auto w-full scroll-mt-28"
+          />
 
           <Link
             href="/istoria"
