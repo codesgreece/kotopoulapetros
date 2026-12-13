@@ -103,25 +103,33 @@ export default function Header() {
             );
           })}
           <Image
-            src="/images/parthenon-icon.png"
-            alt=""
-            width={40}
-            height={30}
-            className="ml-3 opacity-90"
-            aria-hidden
+            src="/images/acropolis-icon.png"
+            alt="Η Ακρόπολη της Αθήνας"
+            width={140}
+            height={52}
+            className="ml-4 h-11 w-auto drop-shadow-[0_1px_6px_rgba(229,169,0,0.35)]"
           />
         </nav>
 
-        <button
-          type="button"
-          className="relative z-50 inline-flex h-11 w-11 items-center justify-center rounded-md text-brand-white lg:hidden focus-ring"
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          aria-label={open ? "Κλείσιμο μενού" : "Άνοιγμα μενού"}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
+        <div className="relative z-50 flex items-center gap-2 lg:hidden">
+          <Image
+            src="/images/acropolis-icon.png"
+            alt="Η Ακρόπολη της Αθήνας"
+            width={96}
+            height={36}
+            className="h-8 w-auto"
+          />
+          <button
+            type="button"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-brand-white focus-ring"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? "Κλείσιμο μενού" : "Άνοιγμα μενού"}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        </div>
       </div>
 
       <AnimatePresence>
