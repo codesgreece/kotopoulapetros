@@ -12,7 +12,7 @@ export default function SignatureSauceSection() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.35 }}
       transition={{ duration: 0.6 }}
-      className="relative mx-auto w-full max-w-xs scroll-mt-28"
+      className="relative w-full max-w-md scroll-mt-28"
     >
       <div className="brush-yellow px-5 pb-6 pt-5 text-center">
         <div className="mx-auto mb-3 overflow-hidden">
