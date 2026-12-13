@@ -25,16 +25,13 @@ export default function HistorySection() {
         >
           <div className="rotate-[-2deg] overflow-hidden border-[10px] border-[#e8d4b0] shadow-[0_12px_30px_rgba(0,0,0,0.25)]">
             <Image
-              src="/images/history-placeholder.jpg"
-              alt="Εικονογραφημένη αναπαράσταση του ιστορικού καταστήματος — placeholder, όχι αυθεντική φωτογραφία"
-              width={640}
-              height={800}
-              className="h-auto w-full object-cover sepia-[0.35]"
+              src="/images/history-shop.jpg"
+              alt="Το κατάστημα Ψητά Κοτόπουλα Πέτρος"
+              width={1024}
+              height={1024}
+              className="h-auto w-full object-cover"
             />
           </div>
-          <figcaption className="mt-3 text-center font-sans text-[11px] text-text-dark/55">
-            Καλλιτεχνική αναπαράσταση (όχι αυθεντική φωτογραφία)
-          </figcaption>
         </motion.figure>
 
         <motion.div
