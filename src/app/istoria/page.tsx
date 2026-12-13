@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import ContactFooter from "@/components/ContactFooter";
 import { siteConfig } from "@/lib/site-config";
@@ -16,16 +17,33 @@ export default function IstoriaPage() {
     <>
       <section className="texture-parchment px-4 pb-20 pt-28 md:px-8">
         <div className="mx-auto max-w-3xl">
-          <p className="font-sans text-sm text-text-dark/70">
-            <Link href="/" className="hover:text-deep-red focus-ring">
+          <p className="font-sans text-sm text-text-dark/65">
+            <Link href="/" className="transition hover:text-deep-red focus-ring">
               Αρχική
             </Link>{" "}
             / Η Ιστορία μας
           </p>
-          <h1 className="mt-4 font-hand text-5xl text-deep-red md:text-6xl">
+
+          <p className="mt-6 font-sans text-xs font-semibold uppercase tracking-[0.22em] text-deep-red">
+            Από το {siteConfig.foundedYear}
+          </p>
+          <h1 className="mt-2 font-hand text-5xl text-deep-red md:text-6xl">
             {history.title}
           </h1>
-          <p className="mt-5 font-sans text-lg font-semibold leading-relaxed text-text-dark md:text-xl">
+          <div className="mt-3 h-0.5 w-16 bg-deep-red/70" />
+
+          <div className="relative my-8 overflow-hidden border-[8px] border-[#e6d3b0] shadow-[0_12px_32px_rgba(0,0,0,0.18)]">
+            <Image
+              src="/images/history-shop.jpg"
+              alt="Το κατάστημα Ψητά Κοτόπουλα Πέτρος"
+              width={1024}
+              height={1024}
+              className="h-auto w-full object-cover"
+              priority
+            />
+          </div>
+
+          <p className="font-display text-xl leading-snug text-text-dark md:text-2xl">
             {history.subtitle}
           </p>
           <div className="mt-8 space-y-5 font-sans text-base leading-relaxed text-text-dark md:text-lg">
@@ -34,8 +52,18 @@ export default function IstoriaPage() {
             ))}
           </div>
 
-          <div className="mt-12 grid gap-5 sm:grid-cols-2">
-            <article className="rounded-sm border border-gold/40 bg-bright-yellow/90 px-5 py-6">
+          <div className="mt-10 overflow-hidden rounded-sm border border-gold/30 bg-warm-black/5 shadow-sm">
+            <Image
+              src="/images/history-lemon-sauce.png"
+              alt="Το μυστικό λεμονάτο και η Σως Πέτρος"
+              width={819}
+              height={409}
+              className="h-auto w-full"
+            />
+          </div>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            <article className="rounded-sm border border-gold/35 bg-bright-yellow/90 px-5 py-6">
               <h2 className="font-display text-xl font-bold text-text-dark">
                 {history.lemonato.title}
               </h2>
@@ -43,7 +71,16 @@ export default function IstoriaPage() {
                 {history.lemonato.text}
               </p>
             </article>
-            <article className="rounded-sm border border-gold/40 bg-[#fff7e6] px-5 py-6">
+            <article className="rounded-sm border border-gold/35 bg-[#fff7e6] px-5 py-6">
+              <div className="mb-4 overflow-hidden rounded-sm">
+                <Image
+                  src="/images/sauce-petros.jpg"
+                  alt="Η Σως Πέτρος"
+                  width={400}
+                  height={280}
+                  className="h-36 w-full object-cover"
+                />
+              </div>
               <h2 className="font-display text-xl font-bold text-text-dark">
                 {history.sauce.title}
               </h2>

@@ -31,10 +31,13 @@ export default async function CategoryPage({ params }: Props) {
 
   return (
     <>
-      <section className="texture-charcoal px-4 pb-16 pt-28 md:px-8">
+      <section className="texture-charcoal px-4 pb-16 pt-28 md:px-8 md:pb-20">
         <div className="mx-auto max-w-5xl">
-          <p className="font-sans text-sm text-brand-white/60">
-            <Link href="/#katalogos" className="hover:text-bright-yellow focus-ring">
+          <p className="font-sans text-sm text-muted">
+            <Link
+              href="/#katalogos"
+              className="transition hover:text-bright-yellow focus-ring"
+            >
               Ο Κατάλογος
             </Link>{" "}
             / {category.title}
@@ -42,57 +45,51 @@ export default async function CategoryPage({ params }: Props) {
           <h1 className="mt-4 font-hand text-5xl text-brand-white md:text-6xl">
             {category.title}
           </h1>
-          <div className="mt-2 h-1 w-24 bg-bright-yellow" />
+          <p className="mt-3 font-sans text-base text-muted">{category.blurb}</p>
+          <div className="section-rule mt-4" />
 
-          <div className="mt-10 grid gap-8 md:grid-cols-[1fr_1.1fr] md:items-start">
-            <div className="gold-border relative aspect-[3/2] overflow-hidden">
+          <div className="mt-10 grid gap-8 md:grid-cols-[1fr_1.05fr] md:items-start md:gap-10">
+            <div className="surface-card relative aspect-[4/3] overflow-hidden">
               <Image
                 src={category.image}
                 alt={category.alt}
                 fill
-                className="object-contain object-center bg-charcoal"
+                className="object-cover object-center"
                 sizes="(max-width:768px) 100vw, 50vw"
                 priority
               />
             </div>
 
             <div>
-              <p className="mb-4 rounded-md border border-bright-yellow/30 bg-bright-yellow/10 px-3 py-2 font-sans text-xs text-bright-yellow">
+              <p className="mb-5 rounded-sm border border-bright-yellow/25 bg-bright-yellow/10 px-3.5 py-2.5 font-sans text-xs leading-relaxed text-bright-yellow">
                 Placeholder περιεχόμενο — οι τελικές περιγραφές και τιμές θα
                 οριστούν από την επιχείρηση.
               </p>
-              <ul className="space-y-4">
+              <ul className="space-y-3">
                 {category.items.map((item) => (
-                  <li
-                    key={item.id}
-                    className="border-b border-gold/20 pb-4 last:border-0"
-                  >
-                    <div className="flex items-baseline justify-between gap-4">
-                      <h2 className="font-display text-xl text-brand-white">
-                        {item.name}
-                      </h2>
-                      <span className="font-sans text-bright-yellow">
+                  <li key={item.id} className="surface-card px-4 py-4 md:px-5">
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <h2 className="font-display text-xl text-brand-white">
+                          {item.name}
+                        </h2>
+                        <p className="mt-1.5 font-sans text-sm leading-relaxed text-muted">
+                          {item.description}
+                        </p>
+                      </div>
+                      <span className="shrink-0 rounded-sm bg-bright-yellow/15 px-2.5 py-1 font-sans text-sm font-bold text-bright-yellow">
                         {item.price}
                       </span>
                     </div>
-                    <p className="mt-1 font-sans text-sm text-brand-white/70">
-                      {item.description}
-                    </p>
                   </li>
                 ))}
               </ul>
 
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link
-                  href="/#paraggelies"
-                  className="inline-flex min-h-11 items-center rounded-full bg-bright-yellow px-5 py-2.5 font-sans text-sm font-bold text-text-dark focus-ring"
-                >
+                <Link href="/#paraggelies" className="btn-primary focus-ring">
                   Παραγγελία τηλεφωνικά
                 </Link>
-                <Link
-                  href="/#katalogos"
-                  className="inline-flex min-h-11 items-center rounded-full border border-brand-white/40 px-5 py-2.5 font-sans text-sm text-brand-white focus-ring"
-                >
+                <Link href="/#katalogos" className="btn-ghost focus-ring">
                   Πίσω στον κατάλογο
                 </Link>
               </div>

@@ -97,6 +97,7 @@ export type MenuCategory = {
   href: string;
   image: string;
   alt: string;
+  blurb: string;
   items: MenuItem[];
 };
 
@@ -108,6 +109,7 @@ export const menuCategories: MenuCategory[] = [
     href: "/katalogos/kyrios",
     image: "/images/menu-kyrios.jpg",
     alt: "Ψητό κοτόπουλο κυρίως πιάτο",
+    blurb: "Ψητά κοτόπουλα στα κάρβουνα",
     items: [
       {
         id: "k1",
@@ -131,6 +133,7 @@ export const menuCategories: MenuCategory[] = [
     href: "/katalogos/salates",
     image: "/images/menu-salates.jpg",
     alt: "Φρέσκες σαλάτες",
+    blurb: "Φρέσκες σαλάτες ημέρας",
     items: [
       {
         id: "s1",
@@ -154,6 +157,7 @@ export const menuCategories: MenuCategory[] = [
     href: "/katalogos/orektika",
     image: "/images/menu-orektika.jpg",
     alt: "Ορεκτικά και συνοδευτικά",
+    blurb: "Ορεκτικά & συνοδευτικά",
     items: [
       {
         id: "o1",
@@ -177,6 +181,7 @@ export const menuCategories: MenuCategory[] = [
     href: "/katalogos/anapsiktika",
     image: "/images/menu-anapsiktika.jpg",
     alt: "Αναψυκτικά και νερά",
+    blurb: "Αναψυκτικά και νερά",
     items: [
       {
         id: "a1",
@@ -200,6 +205,7 @@ export const menuCategories: MenuCategory[] = [
     href: "/katalogos/pota",
     image: "/images/menu-pota.jpg",
     alt: "Μπύρες και κρασιά",
+    blurb: "Μπύρες και κρασιά",
     items: [
       {
         id: "p1",

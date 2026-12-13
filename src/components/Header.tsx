@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Home, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { siteConfig } from "@/lib/site-config";
 
@@ -21,23 +21,22 @@ export default function Header() {
     }
 
     const onScroll = () => {
-      setScrolled(window.scrollY > 24);
+      setScrolled(window.scrollY > 16);
       if (window.location.pathname !== "/") return;
 
-      // sos-petros lives inside the history layout, so keep it out of the linear spy.
       const sections = ["home", "istoria", "katalogos", "epikoinonia"] as const;
       let current: string = "home";
       for (const id of sections) {
         const el = document.getElementById(id);
         if (!el) continue;
-        if (el.getBoundingClientRect().top <= 140) {
+        if (el.getBoundingClientRect().top <= 130) {
           current = id;
         }
       }
       const sos = document.getElementById("sos-petros");
       if (sos) {
         const rect = sos.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.5 && rect.bottom > 180) {
+        if (rect.top < window.innerHeight * 0.45 && rect.bottom > 160) {
           current = "sos-petros";
         }
       }
@@ -61,41 +60,47 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${
         scrolled || open
-          ? "bg-warm-black/95 backdrop-blur-md border-b border-gold/20"
-          : "bg-gradient-to-b from-warm-black/80 to-transparent"
+          ? "border-b border-gold/15 bg-warm-black/92 backdrop-blur-md"
+          : "border-b border-transparent bg-gradient-to-b from-warm-black/70 to-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 md:px-8">
-        <Link href="/#home" className="relative z-50 shrink-0 focus-ring rounded-full">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-3 md:px-8">
+        <Link
+          href="/#home"
+          className="relative z-50 shrink-0 rounded-sm focus-ring"
+          onClick={() => setOpen(false)}
+        >
           <Image
             src="/images/logo-petros.png"
             alt="Λογότυπο Ψητά Κοτόπουλα ΠΕΤΡΟΣ"
-            width={96}
-            height={84}
+            width={104}
+            height={90}
             priority
-            className="h-14 w-auto md:h-16"
+            className="h-12 w-auto md:h-[3.75rem]"
           />
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Κύρια πλοήγηση">
+        <nav
+          className="hidden items-center gap-0.5 lg:flex"
+          aria-label="Κύρια πλοήγηση"
+        >
           {siteConfig.nav.map((item) => {
             const isActive = active === item.id;
             return (
               <Link
                 key={item.id}
                 href={item.href}
-                className={`group relative flex items-center gap-1.5 px-3 py-2 text-sm font-medium tracking-wide transition-colors focus-ring rounded-sm ${
-                  isActive ? "text-bright-yellow" : "text-brand-white/90 hover:text-bright-yellow"
+                className={`group relative px-3.5 py-2 text-[0.8125rem] font-medium tracking-[0.04em] transition-colors duration-200 focus-ring rounded-sm ${
+                  isActive
+                    ? "text-bright-yellow"
+                    : "text-brand-white/85 hover:text-bright-yellow"
                 }`}
               >
-                {item.id === "home" && (
-                  <Home className="h-3.5 w-3.5" aria-hidden />
-                )}
                 {item.label}
                 <span
-                  className={`absolute inset-x-3 -bottom-0.5 h-0.5 origin-left bg-bright-yellow transition-transform duration-300 ${
+                  className={`absolute inset-x-3.5 -bottom-0.5 h-px origin-left bg-bright-yellow transition-transform duration-300 ease-out ${
                     isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                   }`}
                 />
@@ -105,29 +110,35 @@ export default function Header() {
           <Image
             src="/images/acropolis-icon.png"
             alt="Η Ακρόπολη της Αθήνας"
-            width={140}
-            height={52}
-            className="ml-4 h-11 w-auto drop-shadow-[0_1px_6px_rgba(229,169,0,0.35)]"
+            width={120}
+            height={44}
+            className="ml-5 h-9 w-auto opacity-95"
           />
         </nav>
 
-        <div className="relative z-50 flex items-center gap-2 lg:hidden">
+        <div className="relative z-50 flex items-center gap-3 lg:hidden">
           <Image
             src="/images/acropolis-icon.png"
             alt="Η Ακρόπολη της Αθήνας"
-            width={96}
-            height={36}
-            className="h-8 w-auto"
+            width={88}
+            height={32}
+            className="hidden h-7 w-auto sm:block"
           />
+          <a
+            href={`tel:${siteConfig.phones[0].tel}`}
+            className="btn-primary hidden px-4 py-2 text-xs sm:inline-flex"
+          >
+            Κλήση
+          </a>
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-brand-white focus-ring"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-brand-white/20 text-brand-white transition hover:border-bright-yellow/50 hover:text-bright-yellow focus-ring"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Κλείσιμο μενού" : "Άνοιγμα μενού"}
             onClick={() => setOpen((v) => !v)}
           >
-            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
@@ -136,29 +147,38 @@ export default function Header() {
         {open && (
           <motion.nav
             id="mobile-nav"
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.25 }}
-            className="border-t border-gold/20 bg-warm-black px-4 py-6 lg:hidden"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.22 }}
+            className="overflow-hidden border-t border-gold/15 bg-warm-black lg:hidden"
             aria-label="Κινητή πλοήγηση"
           >
-            <ul className="flex flex-col gap-2">
+            <ul className="flex flex-col gap-1 px-4 py-5">
               {siteConfig.nav.map((item) => (
                 <li key={item.id}>
                   <Link
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className={`block rounded-md px-3 py-3 text-lg focus-ring ${
+                    className={`block rounded-sm px-3 py-3.5 text-lg tracking-wide transition-colors focus-ring ${
                       active === item.id
-                        ? "text-bright-yellow"
-                        : "text-brand-white"
+                        ? "bg-bright-yellow/10 text-bright-yellow"
+                        : "text-brand-white hover:bg-brand-white/5"
                     }`}
                   >
                     {item.label}
                   </Link>
                 </li>
               ))}
+              <li className="pt-3">
+                <a
+                  href={`tel:${siteConfig.phones[0].tel}`}
+                  className="btn-primary w-full"
+                  onClick={() => setOpen(false)}
+                >
+                  Κλήση {siteConfig.phones[0].display}
+                </a>
+              </li>
             </ul>
           </motion.nav>
         )}

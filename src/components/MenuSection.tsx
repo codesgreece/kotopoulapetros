@@ -8,7 +8,7 @@ export default function MenuSection() {
   return (
     <section
       id="katalogos"
-      className="relative scroll-mt-20 texture-charcoal py-20 md:py-28"
+      className="relative scroll-mt-20 texture-charcoal py-16 md:py-24"
       aria-labelledby="katalogos-title"
     >
       <div className="mx-auto max-w-7xl px-4 md:px-8">
@@ -16,18 +16,19 @@ export default function MenuSection() {
           initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.55 }}
-          className="mb-12 text-center"
+          transition={{ duration: 0.5 }}
+          className="mb-10 text-center md:mb-14"
         >
+          <p className="section-eyebrow">Κατάλογος</p>
           <h2
             id="katalogos-title"
-            className="font-hand text-5xl text-brand-white md:text-6xl"
+            className="mt-3 font-hand text-5xl text-brand-white md:text-6xl"
           >
             Ο Κατάλογός μας
           </h2>
-          <div className="mx-auto mt-3 h-1 w-28 rounded-full bg-bright-yellow" />
-          <p className="mt-4 font-sans text-xs tracking-wide text-brand-white/45">
-            Προσωρινά δείγματα παρουσίασης — οι τελικές τιμές θα οριστούν από την επιχείρηση
+          <div className="section-rule mx-auto mt-4" />
+          <p className="mx-auto mt-4 max-w-lg font-sans text-sm text-muted">
+            Επιλέξτε κατηγορία — οι τελικές τιμές θα οριστούν από την επιχείρηση
           </p>
         </motion.div>
 
