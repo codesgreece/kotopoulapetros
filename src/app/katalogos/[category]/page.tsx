@@ -45,12 +45,12 @@ export default async function CategoryPage({ params }: Props) {
           <div className="mt-2 h-1 w-24 bg-bright-yellow" />
 
           <div className="mt-10 grid gap-8 md:grid-cols-[1fr_1.1fr] md:items-start">
-            <div className="gold-border relative aspect-[4/3] overflow-hidden">
+            <div className="gold-border relative aspect-[3/2] overflow-hidden">
               <Image
                 src={category.image}
                 alt={category.alt}
                 fill
-                className="object-cover"
+                className="object-contain object-center bg-charcoal"
                 sizes="(max-width:768px) 100vw, 50vw"
                 priority
               />
