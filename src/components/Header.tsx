@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, Phone, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { siteConfig } from "@/lib/site-config";
 
@@ -14,31 +14,25 @@ export default function Header() {
 
   useEffect(() => {
     const path = window.location.pathname;
-    if (path.startsWith("/katalogos")) {
-      setActive("katalogos");
-    } else if (path.startsWith("/istoria")) {
-      setActive("istoria");
-    }
+    if (path.startsWith("/katalogos")) setActive("katalogos");
+    else if (path.startsWith("/istoria")) setActive("istoria");
 
     const onScroll = () => {
-      setScrolled(window.scrollY > 16);
+      setScrolled(window.scrollY > 12);
       if (window.location.pathname !== "/") return;
 
-      const sections = ["home", "istoria", "katalogos", "epikoinonia"] as const;
+      const sections = [
+        "home",
+        "istoria",
+        "katalogos",
+        "fotografies",
+        "epikoinonia",
+      ] as const;
       let current: string = "home";
       for (const id of sections) {
         const el = document.getElementById(id);
         if (!el) continue;
-        if (el.getBoundingClientRect().top <= 130) {
-          current = id;
-        }
-      }
-      const sos = document.getElementById("sos-petros");
-      if (sos) {
-        const rect = sos.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.45 && rect.bottom > 160) {
-          current = "sos-petros";
-        }
+        if (el.getBoundingClientRect().top <= 120) current = id;
       }
       const doc = document.documentElement;
       if (window.innerHeight + window.scrollY >= doc.scrollHeight - 80) {
@@ -46,6 +40,7 @@ export default function Header() {
       }
       setActive(current);
     };
+
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -62,28 +57,39 @@ export default function Header() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${
         scrolled || open
-          ? "border-b border-gold/15 bg-warm-black/92 backdrop-blur-md"
-          : "border-b border-transparent bg-gradient-to-b from-warm-black/70 to-transparent"
+          ? "border-b border-white/10 bg-warm-black/95 backdrop-blur-md"
+          : "border-b border-transparent bg-gradient-to-b from-warm-black/75 to-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-3 md:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 md:px-8">
         <Link
           href="/#home"
-          className="relative z-50 shrink-0 rounded-sm focus-ring"
+          className="relative z-50 flex min-w-0 items-center gap-3 focus-ring rounded-md"
           onClick={() => setOpen(false)}
         >
           <Image
             src="/images/logo-petros.png"
             alt="Λογότυπο Ψητά Κοτόπουλα ΠΕΤΡΟΣ"
-            width={104}
-            height={90}
+            width={72}
+            height={64}
             priority
-            className="h-12 w-auto md:h-[3.75rem]"
+            className="h-12 w-auto shrink-0 md:h-14"
           />
+          <span className="hidden min-w-0 sm:block">
+            <span className="block font-display text-xl leading-none text-brand-white md:text-2xl">
+              {siteConfig.shortName}
+            </span>
+            <span className="mt-0.5 block font-sans text-[0.65rem] font-bold tracking-[0.14em] text-deep-red">
+              ΑΠΟ ΤΟ {siteConfig.foundedYear}
+            </span>
+            <span className="mt-0.5 block truncate font-sans text-[0.6rem] font-semibold tracking-[0.12em] text-bright-yellow">
+              ΨΗΤΑ ΚΟΤΟΠΟΥΛΑ {siteConfig.address.neighborhood.toUpperCase()}
+            </span>
+          </span>
         </Link>
 
         <nav
-          className="hidden items-center gap-0.5 lg:flex"
+          className="hidden items-center gap-1 lg:flex"
           aria-label="Κύρια πλοήγηση"
         >
           {siteConfig.nav.map((item) => {
@@ -92,53 +98,40 @@ export default function Header() {
               <Link
                 key={item.id}
                 href={item.href}
-                className={`group relative px-3.5 py-2 text-[0.8125rem] font-medium tracking-[0.04em] transition-colors duration-200 focus-ring rounded-sm ${
+                className={`group relative px-3 py-2 text-[0.8125rem] font-medium tracking-[0.04em] transition-colors duration-200 focus-ring rounded-sm ${
                   isActive
                     ? "text-bright-yellow"
-                    : "text-brand-white/85 hover:text-bright-yellow"
+                    : "text-brand-white/90 hover:text-bright-yellow"
                 }`}
               >
                 {item.label}
                 <span
-                  className={`absolute inset-x-3.5 -bottom-0.5 h-px origin-left bg-bright-yellow transition-transform duration-300 ease-out ${
+                  className={`absolute inset-x-3 -bottom-0.5 h-0.5 origin-left rounded-full bg-bright-yellow transition-transform duration-300 ${
                     isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                   }`}
                 />
               </Link>
             );
           })}
-          <Image
-            src="/images/acropolis-icon.png"
-            alt="Η Ακρόπολη της Αθήνας"
-            width={120}
-            height={44}
-            className="ml-5 h-9 w-auto opacity-95"
-          />
         </nav>
 
-        <div className="relative z-50 flex items-center gap-3 lg:hidden">
-          <Image
-            src="/images/acropolis-icon.png"
-            alt="Η Ακρόπολη της Αθήνας"
-            width={88}
-            height={32}
-            className="hidden h-7 w-auto sm:block"
-          />
+        <div className="relative z-50 flex items-center gap-2 md:gap-3">
           <a
             href={`tel:${siteConfig.phones[0].tel}`}
-            className="btn-primary hidden px-4 py-2 text-xs sm:inline-flex"
+            className="btn-primary hidden px-4 py-2 text-sm sm:inline-flex"
           >
-            Κλήση
+            <Phone className="h-4 w-4" aria-hidden />
+            {siteConfig.phones[0].display}
           </a>
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-brand-white/20 text-brand-white transition hover:border-bright-yellow/50 hover:text-bright-yellow focus-ring"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-brand-white transition hover:text-bright-yellow focus-ring lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Κλείσιμο μενού" : "Άνοιγμα μενού"}
             onClick={() => setOpen((v) => !v)}
           >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
       </div>
@@ -151,7 +144,7 @@ export default function Header() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22 }}
-            className="overflow-hidden border-t border-gold/15 bg-warm-black lg:hidden"
+            className="overflow-hidden border-t border-white/10 bg-warm-black lg:hidden"
             aria-label="Κινητή πλοήγηση"
           >
             <ul className="flex flex-col gap-1 px-4 py-5">
@@ -160,23 +153,24 @@ export default function Header() {
                   <Link
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className={`block rounded-sm px-3 py-3.5 text-lg tracking-wide transition-colors focus-ring ${
+                    className={`block rounded-md px-3 py-3.5 text-lg focus-ring ${
                       active === item.id
                         ? "bg-bright-yellow/10 text-bright-yellow"
-                        : "text-brand-white hover:bg-brand-white/5"
+                        : "text-brand-white"
                     }`}
                   >
                     {item.label}
                   </Link>
                 </li>
               ))}
-              <li className="pt-3">
+              <li className="pt-3 sm:hidden">
                 <a
                   href={`tel:${siteConfig.phones[0].tel}`}
                   className="btn-primary w-full"
                   onClick={() => setOpen(false)}
                 >
-                  Κλήση {siteConfig.phones[0].display}
+                  <Phone className="h-4 w-4" aria-hidden />
+                  {siteConfig.phones[0].display}
                 </a>
               </li>
             </ul>

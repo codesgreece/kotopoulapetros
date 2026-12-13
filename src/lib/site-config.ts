@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: "Ψητά Κοτόπουλα ΠΕΤΡΟΣ",
-  shortName: "ΠΕΤΡΟΣ",
+  shortName: "Πέτρος",
   tagline: "Αυθεντική γεύση από το 1975, στον Νέο Κόσμο!",
   description:
     "Ψητά κοτόπουλα Πέτρος στον Νέο Κόσμο Αθηνών. Αυθεντική γεύση από το 1975 με μυστικό λεμονάτο και τη μοναδική Σως Πέτρος. Τηλεφωνικές παραγγελίες και delivery.",
@@ -23,9 +23,9 @@ export const siteConfig = {
   ],
   email: "info@petros-kotopoula.gr",
   hours: {
-    display: "Καθημερινά 12:00 – 24:00",
+    display: "Καθημερινά 12:00 – 00:00",
     opens: "12:00",
-    closes: "24:00",
+    closes: "00:00",
     dayOfWeek: [
       "Monday",
       "Tuesday",
@@ -37,25 +37,34 @@ export const siteConfig = {
     ],
   },
   social: {
-    facebookUrl: "", // placeholder until official URL is provided
-    instagramUrl: "", // placeholder until official URL is provided
+    facebookUrl: "",
+    instagramUrl: "",
   },
   delivery: {
-    efoodUrl: "", // placeholder — set real store URL when available
-    woltUrl: "", // placeholder — set real store URL when available
-    boxUrl: "", // placeholder — set real store URL when available
+    efoodUrl: "",
+    woltUrl: "",
+    boxUrl: "",
   },
   nav: [
     { href: "/#home", label: "Αρχική", id: "home" },
-    { href: "/#istoria", label: "Η Ιστορία μας", id: "istoria" },
-    { href: "/#katalogos", label: "Ο Κατάλογος", id: "katalogos" },
-    { href: "/#sos-petros", label: "Η Σως Πέτρος", id: "sos-petros" },
+    { href: "/#istoria", label: "Ιστορία", id: "istoria" },
+    { href: "/#katalogos", label: "Μενού", id: "katalogos" },
+    { href: "/#fotografies", label: "Φωτογραφίες", id: "fotografies" },
     { href: "/#epikoinonia", label: "Επικοινωνία", id: "epikoinonia" },
   ],
+  hero: {
+    overline: "ΨΗΤΑ ΚΟΤΟΠΟΥΛΑ ΠΕΤΡΟΣ",
+    headlineBefore: "Αυθεντική γεύση από το ",
+    headlineYear: "1975",
+    body: "Με το μυστικό λεμονάτο και τη μοναδική Σως Πέτρος — παράδοση που ξεκίνησε το 1975 και συνεχίζει να γράφει ιστορία στον Νέο Κόσμο.",
+  },
   history: {
     title: "Η Ιστορία μας",
+    headline: "Από το",
     subtitle:
       "Μια παράδοση που ξεκίνησε το 1975 και συνεχίζει να γράφει ιστορία.",
+    teaser:
+      "Η δική μας ιστορία ξεκίνησε το 1975, με μια ψησταριά στα κάρβουνα, πολλή αγάπη για το καλό φαγητό και μια απλή φιλοσοφία: η ποιότητα βρίσκεται στις λεπτομέρειες. Από την πρώτη ημέρα μέχρι σήμερα, κρατάμε ζωντανή την ίδια παράδοση.",
     paragraphs: [
       "Κάποιες γεύσεις δεν χρειάζονται συστάσεις. Χρειάζονται μόνο μια μπουκιά για να τις θυμάσαι.",
       "Η δική μας ιστορία ξεκίνησε το 1975, με μια ψησταριά στα κάρβουνα, πολλή αγάπη για το καλό φαγητό και μια απλή φιλοσοφία: η ποιότητα βρίσκεται στις λεπτομέρειες.",
@@ -66,7 +75,7 @@ export const siteConfig = {
       "Το μυστικό μας; Η παράδοση δεν αλλάζει. Η αγάπη για τη γεύση παραμένει ίδια.",
     ],
     lemonato: {
-      title: "Το μυστικό λεμονάτο",
+      title: "Το Μυστικό Λεμονάτο",
       text: "Μια ξεχωριστή οικογενειακή συνταγή που συνοδεύει την ιστορία μας και δίνει στο κοτόπουλο τη χαρακτηριστική του γεύση.",
     },
     sauce: {
@@ -74,12 +83,40 @@ export const siteConfig = {
       text: "Το ξεχωριστό μας συνοδευτικό, που έχει γίνει μέρος της γευστικής ταυτότητας του Πέτρος.",
     },
   },
+  gallery: [
+    {
+      src: "/images/menu-kotopoula.jpg",
+      alt: "Ψητό κοτόπουλο Πέτρος",
+    },
+    {
+      src: "/images/menu-merides.jpg",
+      alt: "Μερίδα κοτόπουλου",
+    },
+    {
+      src: "/images/hero-chicken-grill.jpg",
+      alt: "Κοτόπουλο στη σχάρα με κάρβουνα",
+    },
+    {
+      src: "/images/menu-salates.jpg",
+      alt: "Φρέσκια σαλάτα",
+    },
+    {
+      src: "/images/menu-orektika.jpg",
+      alt: "Ορεκτικά",
+    },
+    {
+      src: "/images/sauce-petros.jpg",
+      alt: "Σως Πέτρος",
+    },
+  ],
 } as const;
 
 export type MenuCategoryId =
-  | "kyrios"
-  | "salates"
+  | "kotopoula"
+  | "merides"
+  | "kalamakia"
   | "orektika"
+  | "salates"
   | "anapsiktika"
   | "pota";
 
@@ -98,18 +135,20 @@ export type MenuCategory = {
   image: string;
   alt: string;
   blurb: string;
+  icon: "chicken" | "portions" | "skewers" | "appetizers" | "salads" | "drinks" | "beer";
   items: MenuItem[];
 };
 
 /** Placeholder menu data for presentation only — not real prices/products. */
 export const menuCategories: MenuCategory[] = [
   {
-    id: "kyrios",
-    title: "Κυρίως",
-    href: "/katalogos/kyrios",
-    image: "/images/menu-kyrios.jpg",
-    alt: "Ψητό κοτόπουλο κυρίως πιάτο",
-    blurb: "Ψητά κοτόπουλα στα κάρβουνα",
+    id: "kotopoula",
+    title: "Κοτόπουλα",
+    href: "/katalogos/kotopoula",
+    image: "/images/menu-kotopoula.jpg",
+    alt: "Ψητά κοτόπουλα",
+    blurb: "Ψητά στα κάρβουνα",
+    icon: "chicken",
     items: [
       {
         id: "k1",
@@ -128,24 +167,36 @@ export const menuCategories: MenuCategory[] = [
     ],
   },
   {
-    id: "salates",
-    title: "Σαλάτες",
-    href: "/katalogos/salates",
-    image: "/images/menu-salates.jpg",
-    alt: "Φρέσκες σαλάτες",
-    blurb: "Φρέσκες σαλάτες ημέρας",
+    id: "merides",
+    title: "Μερίδες",
+    href: "/katalogos/merides",
+    image: "/images/menu-merides.jpg",
+    alt: "Μερίδες κοτόπουλου",
+    blurb: "Έτοιμες μερίδες",
+    icon: "portions",
     items: [
       {
-        id: "s1",
-        name: "Χωριάτικη σαλάτα",
-        description: "Με φρέσκα υλικά — placeholder",
+        id: "m1",
+        name: "Μερίδα κοτόπουλο",
+        description: "Μερίδα ψητού κοτόπουλου — placeholder",
         price: "—",
         placeholder: true,
       },
+    ],
+  },
+  {
+    id: "kalamakia",
+    title: "Καλαμάκια",
+    href: "/katalogos/kalamakia",
+    image: "/images/menu-sides.jpg",
+    alt: "Καλαμάκια",
+    blurb: "Ψητά καλαμάκια",
+    icon: "skewers",
+    items: [
       {
-        id: "s2",
-        name: "Ντομάτα αγγούρι",
-        description: "Απλή φρέσκια σαλάτα — placeholder",
+        id: "ka1",
+        name: "Καλαμάκι κοτόπουλο",
+        description: "Ψητό καλαμάκι — placeholder",
         price: "—",
         placeholder: true,
       },
@@ -156,8 +207,9 @@ export const menuCategories: MenuCategory[] = [
     title: "Ορεκτικά",
     href: "/katalogos/orektika",
     image: "/images/menu-orektika.jpg",
-    alt: "Ορεκτικά και συνοδευτικά",
+    alt: "Ορεκτικά",
     blurb: "Ορεκτικά & συνοδευτικά",
+    icon: "appetizers",
     items: [
       {
         id: "o1",
@@ -176,12 +228,31 @@ export const menuCategories: MenuCategory[] = [
     ],
   },
   {
+    id: "salates",
+    title: "Σαλάτες",
+    href: "/katalogos/salates",
+    image: "/images/menu-salates.jpg",
+    alt: "Σαλάτες",
+    blurb: "Φρέσκες σαλάτες",
+    icon: "salads",
+    items: [
+      {
+        id: "s1",
+        name: "Χωριάτικη σαλάτα",
+        description: "Με φρέσκα υλικά — placeholder",
+        price: "—",
+        placeholder: true,
+      },
+    ],
+  },
+  {
     id: "anapsiktika",
     title: "Αναψυκτικά",
     href: "/katalogos/anapsiktika",
     image: "/images/menu-anapsiktika.jpg",
-    alt: "Αναψυκτικά και νερά",
+    alt: "Αναψυκτικά",
     blurb: "Αναψυκτικά και νερά",
+    icon: "drinks",
     items: [
       {
         id: "a1",
@@ -190,22 +261,16 @@ export const menuCategories: MenuCategory[] = [
         price: "—",
         placeholder: true,
       },
-      {
-        id: "a2",
-        name: "Νερό",
-        description: "Μικρό και μεγάλο — placeholder",
-        price: "—",
-        placeholder: true,
-      },
     ],
   },
   {
     id: "pota",
-    title: "Ποτά",
+    title: "Μπύρες & Κρασιά",
     href: "/katalogos/pota",
     image: "/images/menu-pota.jpg",
     alt: "Μπύρες και κρασιά",
     blurb: "Μπύρες και κρασιά",
+    icon: "beer",
     items: [
       {
         id: "p1",

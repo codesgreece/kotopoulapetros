@@ -31,25 +31,25 @@ export default async function CategoryPage({ params }: Props) {
 
   return (
     <>
-      <section className="texture-charcoal px-4 pb-16 pt-28 md:px-8 md:pb-20">
+      <section className="bg-warm-black px-4 pb-16 pt-28 md:px-8 md:pb-20">
         <div className="mx-auto max-w-5xl">
           <p className="font-sans text-sm text-muted">
             <Link
               href="/#katalogos"
               className="transition hover:text-bright-yellow focus-ring"
             >
-              Ο Κατάλογος
+              Μενού
             </Link>{" "}
             / {category.title}
           </p>
-          <h1 className="mt-4 font-hand text-5xl text-brand-white md:text-6xl">
+          <h1 className="mt-4 font-display text-4xl text-brand-white md:text-5xl">
             {category.title}
           </h1>
           <p className="mt-3 font-sans text-base text-muted">{category.blurb}</p>
-          <div className="section-rule mt-4" />
+          <div className="mt-4 h-0.5 w-16 bg-bright-yellow" />
 
           <div className="mt-10 grid gap-8 md:grid-cols-[1fr_1.05fr] md:items-start md:gap-10">
-            <div className="surface-card relative aspect-[4/3] overflow-hidden">
+            <div className="relative aspect-square overflow-hidden rounded-[12px] border border-gold/25">
               <Image
                 src={category.image}
                 alt={category.alt}
@@ -61,13 +61,16 @@ export default async function CategoryPage({ params }: Props) {
             </div>
 
             <div>
-              <p className="mb-5 rounded-sm border border-bright-yellow/25 bg-bright-yellow/10 px-3.5 py-2.5 font-sans text-xs leading-relaxed text-bright-yellow">
+              <p className="mb-5 rounded-[8px] border border-bright-yellow/25 bg-bright-yellow/10 px-3.5 py-2.5 font-sans text-xs leading-relaxed text-bright-yellow">
                 Placeholder περιεχόμενο — οι τελικές περιγραφές και τιμές θα
                 οριστούν από την επιχείρηση.
               </p>
               <ul className="space-y-3">
                 {category.items.map((item) => (
-                  <li key={item.id} className="surface-card px-4 py-4 md:px-5">
+                  <li
+                    key={item.id}
+                    className="rounded-[10px] border border-gold/20 bg-surface px-4 py-4 md:px-5"
+                  >
                     <div className="flex items-start justify-between gap-4">
                       <div>
                         <h2 className="font-display text-xl text-brand-white">
@@ -77,7 +80,7 @@ export default async function CategoryPage({ params }: Props) {
                           {item.description}
                         </p>
                       </div>
-                      <span className="shrink-0 rounded-sm bg-bright-yellow/15 px-2.5 py-1 font-sans text-sm font-bold text-bright-yellow">
+                      <span className="shrink-0 rounded-md bg-bright-yellow/15 px-2.5 py-1 font-sans text-sm font-bold text-bright-yellow">
                         {item.price}
                       </span>
                     </div>
@@ -87,10 +90,10 @@ export default async function CategoryPage({ params }: Props) {
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link href="/#paraggelies" className="btn-primary focus-ring">
-                  Παραγγελία τηλεφωνικά
+                  Παράγγειλε τώρα
                 </Link>
                 <Link href="/#katalogos" className="btn-ghost focus-ring">
-                  Πίσω στον κατάλογο
+                  Πίσω στο μενού
                 </Link>
               </div>
             </div>

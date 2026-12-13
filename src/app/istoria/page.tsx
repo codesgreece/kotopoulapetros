@@ -24,21 +24,23 @@ export default function IstoriaPage() {
             / Η Ιστορία μας
           </p>
 
-          <p className="mt-6 font-sans text-xs font-semibold uppercase tracking-[0.22em] text-deep-red">
-            Από το {siteConfig.foundedYear}
-          </p>
-          <h1 className="mt-2 font-hand text-5xl text-deep-red md:text-6xl">
+          <p className="mt-6 font-sans text-sm font-semibold text-deep-red">
             {history.title}
+          </p>
+          <h1 className="mt-2 font-display text-4xl text-text-dark md:text-5xl">
+            {history.headline}{" "}
+            <span className="font-hand text-bright-yellow not-italic">
+              {siteConfig.foundedYear}
+            </span>
           </h1>
-          <div className="mt-3 h-0.5 w-16 bg-deep-red/70" />
 
-          <div className="relative my-8 overflow-hidden border-[8px] border-[#e6d3b0] shadow-[0_12px_32px_rgba(0,0,0,0.18)]">
+          <div className="relative my-8 overflow-hidden rounded-[10px] border-[8px] border-[#efe2c8] shadow-[0_12px_32px_rgba(0,0,0,0.18)]">
             <Image
               src="/images/history-shop.jpg"
               alt="Το κατάστημα Ψητά Κοτόπουλα Πέτρος"
               width={1024}
               height={1024}
-              className="h-auto w-full object-cover"
+              className="h-auto w-full object-cover grayscale-[0.3]"
               priority
             />
           </div>
@@ -52,48 +54,48 @@ export default function IstoriaPage() {
             ))}
           </div>
 
-          <div className="mt-10 overflow-hidden rounded-sm border border-gold/30 bg-warm-black/5 shadow-sm">
-            <Image
-              src="/images/history-lemon-sauce.png"
-              alt="Το μυστικό λεμονάτο και η Σως Πέτρος"
-              width={819}
-              height={409}
-              className="h-auto w-full"
-            />
-          </div>
-
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            <article className="rounded-sm border border-gold/35 bg-bright-yellow/90 px-5 py-6">
-              <h2 className="font-display text-xl font-bold text-text-dark">
-                {history.lemonato.title}
-              </h2>
-              <p className="mt-3 font-sans text-sm leading-relaxed text-text-dark md:text-base">
-                {history.lemonato.text}
-              </p>
-            </article>
-            <article className="rounded-sm border border-gold/35 bg-[#fff7e6] px-5 py-6">
-              <div className="mb-4 overflow-hidden rounded-sm">
+          <div className="mt-10 grid gap-4 sm:grid-cols-2">
+            <article className="overflow-hidden rounded-[10px] border border-gold/30 bg-warm-black">
+              <div className="relative aspect-[16/10]">
                 <Image
-                  src="/images/sauce-petros.jpg"
-                  alt="Η Σως Πέτρος"
-                  width={400}
-                  height={280}
-                  className="h-36 w-full object-cover"
+                  src="/images/history-lemon-sauce.png"
+                  alt={history.lemonato.title}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width:640px) 100vw, 50vw"
                 />
               </div>
-              <h2 className="font-display text-xl font-bold text-text-dark">
-                {history.sauce.title}
-              </h2>
-              <p className="mt-3 font-sans text-sm leading-relaxed text-text-dark md:text-base">
-                {history.sauce.text}
-              </p>
+              <div className="px-5 py-5">
+                <h2 className="font-display text-xl text-bright-yellow">
+                  {history.lemonato.title}
+                </h2>
+                <p className="mt-2 font-sans text-sm leading-relaxed text-muted">
+                  {history.lemonato.text}
+                </p>
+              </div>
+            </article>
+            <article className="overflow-hidden rounded-[10px] border border-gold/30 bg-warm-black">
+              <div className="relative aspect-[16/10]">
+                <Image
+                  src="/images/sauce-petros.jpg"
+                  alt={history.sauce.title}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width:640px) 100vw, 50vw"
+                />
+              </div>
+              <div className="px-5 py-5">
+                <h2 className="font-display text-xl text-bright-yellow">
+                  {history.sauce.title}
+                </h2>
+                <p className="mt-2 font-sans text-sm leading-relaxed text-muted">
+                  {history.sauce.text}
+                </p>
+              </div>
             </article>
           </div>
 
-          <Link
-            href="/#katalogos"
-            className="mt-10 inline-flex rounded-full bg-deep-red px-6 py-3 font-sans text-sm font-semibold text-brand-white transition hover:bg-[#9a0f0f] focus-ring"
-          >
+          <Link href="/#katalogos" className="btn-red mt-10 focus-ring">
             Δείτε τον κατάλογο
           </Link>
         </div>

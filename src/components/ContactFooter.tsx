@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, MapPin } from "lucide-react";
 import AthensSkyline from "@/components/AthensSkyline";
 import { siteConfig } from "@/lib/site-config";
 
@@ -34,7 +34,7 @@ function SocialLink({
   if (!href) {
     return (
       <span
-        className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-brand-white/25 text-brand-white/55"
+        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-brand-white/30 text-brand-white/70"
         title={`${label} — σύνδεσμος θα προστεθεί`}
         aria-label={`${label} (σύντομα)`}
       >
@@ -48,7 +48,7 @@ function SocialLink({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-brand-white/30 text-brand-white transition hover:border-bright-yellow hover:text-bright-yellow focus-ring"
+      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-brand-white/40 text-brand-white transition hover:border-bright-yellow hover:text-bright-yellow focus-ring"
       aria-label={label}
     >
       {children}
@@ -60,26 +60,56 @@ export default function ContactFooter() {
   return (
     <footer
       id="epikoinonia"
-      className="relative scroll-mt-20 border-t border-gold/25 bg-warm-black pt-12"
+      className="relative scroll-mt-20 border-t border-gold/20 bg-[#14110f] pt-12"
       aria-labelledby="contact-title"
     >
       <h2 id="contact-title" className="sr-only">
         Επικοινωνία
       </h2>
 
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 pb-10 md:grid-cols-[1.1fr_1fr_1fr] md:gap-8 md:px-8">
-        <div>
+      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 pb-8 md:flex-row md:flex-wrap md:items-start md:justify-between md:gap-6 md:px-8 lg:flex-nowrap">
+        <div className="shrink-0">
           <Image
             src="/images/logo-petros.png"
             alt="Λογότυπο Ψητά Κοτόπουλα ΠΕΤΡΟΣ"
-            width={120}
-            height={104}
+            width={110}
+            height={96}
             className="h-16 w-auto"
           />
-          <p className="mt-4 max-w-xs font-sans text-sm leading-relaxed text-muted">
-            {siteConfig.tagline}
+        </div>
+
+        <a
+          href={siteConfig.address.mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex max-w-xs items-start gap-3 text-brand-white transition hover:text-bright-yellow focus-ring rounded-sm"
+        >
+          <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-bright-yellow" aria-hidden />
+          <span className="font-sans text-sm leading-relaxed">
+            {siteConfig.address.full}
+          </span>
+        </a>
+
+        <div className="flex items-start gap-3 text-brand-white">
+          <Clock className="mt-0.5 h-4 w-4 shrink-0 text-bright-yellow" aria-hidden />
+          <span className="font-sans text-sm leading-relaxed">
+            {siteConfig.hours.display}
+          </span>
+        </div>
+
+        <a
+          href={`mailto:${siteConfig.email}`}
+          className="flex items-start gap-3 text-brand-white transition hover:text-bright-yellow focus-ring rounded-sm"
+        >
+          <Mail className="mt-0.5 h-4 w-4 shrink-0 text-bright-yellow" aria-hidden />
+          <span className="font-sans text-sm">{siteConfig.email}</span>
+        </a>
+
+        <div>
+          <p className="mb-3 font-sans text-xs font-semibold tracking-[0.14em] text-muted">
+            Ακολουθήστε μας
           </p>
-          <div className="mt-5 flex items-center gap-3">
+          <div className="flex items-center gap-3">
             <SocialLink href={siteConfig.social.facebookUrl} label="Facebook">
               <FacebookIcon />
             </SocialLink>
@@ -88,75 +118,19 @@ export default function ContactFooter() {
             </SocialLink>
           </div>
         </div>
-
-        <div className="space-y-4">
-          <p className="section-eyebrow">Επικοινωνία</p>
-          <a
-            href={siteConfig.address.mapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-start gap-3 text-brand-white transition hover:text-bright-yellow focus-ring rounded-sm"
-          >
-            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-bright-yellow" aria-hidden />
-            <span className="font-sans text-sm leading-relaxed md:text-[0.95rem]">
-              {siteConfig.address.full}
-            </span>
-          </a>
-          <div className="space-y-2">
-            {siteConfig.phones.map((phone) => (
-              <a
-                key={phone.tel}
-                href={`tel:${phone.tel}`}
-                className="flex items-center gap-3 text-brand-white transition hover:text-bright-yellow focus-ring rounded-sm"
-              >
-                <Phone className="h-4 w-4 shrink-0 text-bright-yellow" aria-hidden />
-                <span className="font-sans text-sm font-semibold md:text-base">
-                  {phone.display}
-                </span>
-              </a>
-            ))}
-          </div>
-          <a
-            href={`mailto:${siteConfig.email}`}
-            className="flex items-start gap-3 text-brand-white transition hover:text-bright-yellow focus-ring rounded-sm"
-          >
-            <Mail className="mt-0.5 h-4 w-4 shrink-0 text-bright-yellow" aria-hidden />
-            <span className="font-sans text-sm md:text-[0.95rem]">{siteConfig.email}</span>
-          </a>
-        </div>
-
-        <div className="space-y-4">
-          <p className="section-eyebrow">Ωράριο</p>
-          <div className="flex items-start gap-3 text-brand-white">
-            <Clock className="mt-0.5 h-4 w-4 shrink-0 text-bright-yellow" aria-hidden />
-            <span className="font-sans text-sm md:text-[0.95rem]">
-              {siteConfig.hours.display}
-            </span>
-          </div>
-          <div className="pt-2">
-            <Link
-              href="/istoria"
-              className="font-sans text-sm text-muted underline-offset-4 transition hover:text-bright-yellow hover:underline focus-ring"
-            >
-              Η ιστορία μας
-            </Link>
-          </div>
-          <div>
-            <Link
-              href="/#katalogos"
-              className="font-sans text-sm text-muted underline-offset-4 transition hover:text-bright-yellow hover:underline focus-ring"
-            >
-              Ο κατάλογος
-            </Link>
-          </div>
-        </div>
       </div>
 
       <AthensSkyline />
 
       <div className="border-t border-gold/15 px-4 py-4 text-center">
         <p className="font-sans text-xs text-muted/80">
-          © 2026 {siteConfig.name}. Όλα τα δικαιώματα κατοχυρωμένα.
+          © 2026 {siteConfig.name}. Όλα τα δικαιώματα κατοχυρωμένα.{" "}
+          <Link
+            href="/istoria"
+            className="underline-offset-2 hover:text-bright-yellow hover:underline focus-ring"
+          >
+            Η ιστορία μας
+          </Link>
         </p>
       </div>
     </footer>
