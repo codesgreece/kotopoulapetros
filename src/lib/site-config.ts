@@ -77,10 +77,11 @@ export const siteConfig = {
 } as const;
 
 export type MenuCategoryId =
-  | "kotopoula"
-  | "merides"
-  | "synodeftika"
-  | "sos-petros";
+  | "kyrios"
+  | "salates"
+  | "orektika"
+  | "anapsiktika"
+  | "pota";
 
 export type MenuItem = {
   id: string;
@@ -102,16 +103,16 @@ export type MenuCategory = {
 /** Placeholder menu data for presentation only — not real prices/products. */
 export const menuCategories: MenuCategory[] = [
   {
-    id: "kotopoula",
-    title: "Κοτόπουλα",
-    href: "/katalogos/kotopoula",
-    image: "/images/menu-kotopoula.jpg",
-    alt: "Ψητά κοτόπουλα Πέτρος",
+    id: "kyrios",
+    title: "Κυρίως",
+    href: "/katalogos/kyrios",
+    image: "/images/menu-kyrios.jpg",
+    alt: "Ψητό κοτόπουλο κυρίως πιάτο",
     items: [
       {
         id: "k1",
         name: "Ολόκληρο κοτόπουλο",
-        description: "Κλασικό ψητό κοτόπουλο με λεμονάτο — placeholder",
+        description: "Ψητό στα κάρβουνα με μυστικό λεμονάτο — placeholder",
         price: "—",
         placeholder: true,
       },
@@ -125,55 +126,92 @@ export const menuCategories: MenuCategory[] = [
     ],
   },
   {
-    id: "merides",
-    title: "Μερίδες",
-    href: "/katalogos/merides",
-    image: "/images/menu-merides.jpg",
-    alt: "Μερίδες ψητού κοτόπουλου",
-    items: [
-      {
-        id: "m1",
-        name: "Μερίδα κοτόπουλο",
-        description: "Με πατάτες και σαλάτα — placeholder",
-        price: "—",
-        placeholder: true,
-      },
-    ],
-  },
-  {
-    id: "synodeftika",
-    title: "Συνοδευτικά",
-    href: "/katalogos/synodeftika",
-    image: "/images/menu-sides.jpg",
-    alt: "Συνοδευτικά πιάτα",
+    id: "salates",
+    title: "Σαλάτες",
+    href: "/katalogos/salates",
+    image: "/images/menu-salates.jpg",
+    alt: "Φρέσκες σαλάτες",
     items: [
       {
         id: "s1",
-        name: "Πατάτες φούρνου",
-        description: "Παραδοσιακές — placeholder",
+        name: "Χωριάτικη σαλάτα",
+        description: "Με φρέσκα υλικά — placeholder",
         price: "—",
         placeholder: true,
       },
       {
         id: "s2",
-        name: "Χωριάτικη σαλάτα",
-        description: "Φρέσκα υλικά — placeholder",
+        name: "Ντομάτα αγγούρι",
+        description: "Απλή φρέσκια σαλάτα — placeholder",
         price: "—",
         placeholder: true,
       },
     ],
   },
   {
-    id: "sos-petros",
-    title: "Σως Πέτρος",
-    href: "/katalogos/sos-petros",
-    image: "/images/menu-sauce.jpg",
-    alt: "Η Σως Πέτρος",
+    id: "orektika",
+    title: "Ορεκτικά",
+    href: "/katalogos/orektika",
+    image: "/images/menu-orektika.jpg",
+    alt: "Ορεκτικά και συνοδευτικά",
     items: [
       {
-        id: "sp1",
+        id: "o1",
+        name: "Πατάτες τηγανητές",
+        description: "Τραγανές — placeholder",
+        price: "—",
+        placeholder: true,
+      },
+      {
+        id: "o2",
         name: "Σως Πέτρος",
         description: "Το ξεχωριστό συνοδευτικό — placeholder",
+        price: "—",
+        placeholder: true,
+      },
+    ],
+  },
+  {
+    id: "anapsiktika",
+    title: "Αναψυκτικά",
+    href: "/katalogos/anapsiktika",
+    image: "/images/menu-anapsiktika.jpg",
+    alt: "Αναψυκτικά και νερά",
+    items: [
+      {
+        id: "a1",
+        name: "Αναψυκτικά",
+        description: "Κουτάκια και μπουκάλια — placeholder",
+        price: "—",
+        placeholder: true,
+      },
+      {
+        id: "a2",
+        name: "Νερό",
+        description: "Μικρό και μεγάλο — placeholder",
+        price: "—",
+        placeholder: true,
+      },
+    ],
+  },
+  {
+    id: "pota",
+    title: "Ποτά",
+    href: "/katalogos/pota",
+    image: "/images/menu-pota.jpg",
+    alt: "Μπύρες και κρασιά",
+    items: [
+      {
+        id: "p1",
+        name: "Μπύρες",
+        description: "Διάφορες επιλογές — placeholder",
+        price: "—",
+        placeholder: true,
+      },
+      {
+        id: "p2",
+        name: "Κρασί",
+        description: "Λευκό και ροζέ — placeholder",
         price: "—",
         placeholder: true,
       },

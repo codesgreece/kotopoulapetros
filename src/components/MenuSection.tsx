@@ -31,7 +31,7 @@ export default function MenuSection() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5 lg:gap-5">
           {menuCategories.map((category, index) => (
             <MenuCard key={category.id} category={category} index={index} />
           ))}
