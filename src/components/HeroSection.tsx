@@ -29,7 +29,7 @@ export default function HeroSection() {
       </div>
 
       <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-center px-4 pb-24 pt-28 md:px-8">
-        <div className="hero-copy max-w-xl">
+        <div className="hero-copy max-w-2xl">
           <h1 className="font-hand text-5xl font-bold leading-[0.95] text-brand-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)] sm:text-6xl md:text-7xl lg:text-[5.5rem]">
             <span className="block">Ψητά Κοτόπουλα</span>
             <span className="mt-1 block tracking-[0.04em]">ΠΕΤΡΟΣ</span>
@@ -39,13 +39,15 @@ export default function HeroSection() {
             {siteConfig.tagline}
           </p>
 
-          <div className="relative mt-8 max-w-md">
-            <div className="brush-yellow px-6 py-4 md:px-8 md:py-5">
-              <p className="text-center font-sans text-sm font-bold leading-snug text-text-dark sm:text-base md:text-lg">
-                Με το μυστικό λεμονάτο
-                <br className="hidden sm:block" /> και τη μοναδική Σως Πέτρος!
-              </p>
-            </div>
+          <div className="relative mt-8 w-full max-w-2xl">
+            <Image
+              src="/images/hero-lemon-sauce-banner.png"
+              alt="Με το μυστικό λεμονάτο και τη μοναδική Σως Πέτρος!"
+              width={1010}
+              height={300}
+              priority
+              className="h-auto w-full"
+            />
           </div>
         </div>
       </div>
