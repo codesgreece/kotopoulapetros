@@ -58,10 +58,10 @@ export default function Header() {
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${
         scrolled || open
           ? "border-b border-white/10 bg-warm-black/95 backdrop-blur-md"
-          : "border-b border-transparent bg-gradient-to-b from-warm-black/75 to-transparent"
+          : "border-b border-transparent bg-gradient-to-b from-warm-black/80 to-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 md:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 md:px-8 md:py-3">
         <Link
           href="/#home"
           className="relative z-50 flex min-w-0 items-center gap-3 focus-ring rounded-md"
@@ -70,26 +70,26 @@ export default function Header() {
           <Image
             src="/images/logo-petros.png"
             alt="Λογότυπο Ψητά Κοτόπουλα ΠΕΤΡΟΣ"
-            width={72}
-            height={64}
+            width={76}
+            height={68}
             priority
-            className="h-12 w-auto shrink-0 md:h-14"
+            className="h-[3.15rem] w-auto shrink-0 md:h-14"
           />
           <span className="hidden min-w-0 sm:block">
-            <span className="block font-display text-xl leading-none text-brand-white md:text-2xl">
+            <span className="block font-display text-[1.35rem] leading-none text-brand-white md:text-[1.55rem]">
               {siteConfig.shortName}
             </span>
-            <span className="mt-0.5 block font-sans text-[0.65rem] font-bold tracking-[0.14em] text-deep-red">
+            <span className="mt-1 block font-sans text-[0.62rem] font-bold tracking-[0.16em] text-deep-red">
               ΑΠΟ ΤΟ {siteConfig.foundedYear}
             </span>
-            <span className="mt-0.5 block truncate font-sans text-[0.6rem] font-semibold tracking-[0.12em] text-bright-yellow">
+            <span className="mt-0.5 block truncate font-sans text-[0.58rem] font-semibold tracking-[0.14em] text-bright-yellow">
               ΨΗΤΑ ΚΟΤΟΠΟΥΛΑ {siteConfig.address.neighborhood.toUpperCase()}
             </span>
           </span>
         </Link>
 
         <nav
-          className="hidden items-center gap-1 lg:flex"
+          className="hidden items-center gap-0.5 lg:flex"
           aria-label="Κύρια πλοήγηση"
         >
           {siteConfig.nav.map((item) => {
@@ -98,7 +98,7 @@ export default function Header() {
               <Link
                 key={item.id}
                 href={item.href}
-                className={`group relative px-3 py-2 text-[0.8125rem] font-medium tracking-[0.04em] transition-colors duration-200 focus-ring rounded-sm ${
+                className={`group relative px-3.5 py-2 text-[0.8rem] font-medium tracking-[0.05em] transition-colors duration-200 focus-ring rounded-sm ${
                   isActive
                     ? "text-bright-yellow"
                     : "text-brand-white/90 hover:text-bright-yellow"
@@ -106,7 +106,7 @@ export default function Header() {
               >
                 {item.label}
                 <span
-                  className={`absolute inset-x-3 -bottom-0.5 h-0.5 origin-left rounded-full bg-bright-yellow transition-transform duration-300 ${
+                  className={`absolute inset-x-3.5 -bottom-0.5 h-[2px] origin-left rounded-full bg-bright-yellow transition-transform duration-300 ${
                     isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                   }`}
                 />
@@ -118,14 +118,14 @@ export default function Header() {
         <div className="relative z-50 flex items-center gap-2 md:gap-3">
           <a
             href={`tel:${siteConfig.phones[0].tel}`}
-            className="btn-primary hidden px-4 py-2 text-sm sm:inline-flex"
+            className="btn-primary hidden !min-h-10 px-4 py-2 text-sm sm:inline-flex"
           >
             <Phone className="h-4 w-4" aria-hidden />
             {siteConfig.phones[0].display}
           </a>
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-brand-white transition hover:text-bright-yellow focus-ring lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-brand-white transition hover:text-bright-yellow focus-ring"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Κλείσιμο μενού" : "Άνοιγμα μενού"}
@@ -144,7 +144,7 @@ export default function Header() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22 }}
-            className="overflow-hidden border-t border-white/10 bg-warm-black lg:hidden"
+            className="overflow-hidden border-t border-white/10 bg-warm-black"
             aria-label="Κινητή πλοήγηση"
           >
             <ul className="flex flex-col gap-1 px-4 py-5">

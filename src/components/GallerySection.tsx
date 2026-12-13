@@ -8,7 +8,7 @@ export default function GallerySection() {
   return (
     <section
       id="fotografies"
-      className="relative scroll-mt-20 texture-charcoal py-14 md:py-20"
+      className="relative scroll-mt-20 bg-[#14110f] py-12 md:py-16"
       aria-labelledby="gallery-title"
     >
       <div className="mx-auto max-w-7xl px-4 md:px-8">
@@ -16,18 +16,21 @@ export default function GallerySection() {
           initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-10 text-center"
+          className="mb-8 text-center md:mb-10"
         >
-          <p className="font-sans text-xs font-semibold tracking-[0.2em] text-bright-yellow">
-            ΓΚΑΛΕΡΙ
-          </p>
+          <div className="mb-3 flex items-center justify-center gap-4">
+            <span className="h-px w-12 bg-bright-yellow/70" />
+            <p className="font-sans text-[0.7rem] font-semibold tracking-[0.22em] text-bright-yellow">
+              ΦΩΤΟΓΡΑΦΙΕΣ
+            </p>
+            <span className="h-px w-12 bg-bright-yellow/70" />
+          </div>
           <h2
             id="gallery-title"
-            className="mt-3 font-display text-3xl text-brand-white md:text-4xl"
+            className="font-display text-3xl text-brand-white md:text-4xl"
           >
-            Φωτογραφίες
+            Από τη σχάρα στο τραπέζι
           </h2>
-          <div className="mx-auto mt-4 h-0.5 w-16 bg-bright-yellow" />
         </motion.div>
 
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
@@ -38,8 +41,10 @@ export default function GallerySection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: index * 0.04 }}
-              className={`relative overflow-hidden rounded-[10px] border border-gold/20 ${
-                index === 2 ? "col-span-2 aspect-[2/1] md:col-span-1 md:aspect-square" : "aspect-square"
+              className={`gold-frame relative overflow-hidden rounded-[12px] ${
+                index === 2
+                  ? "col-span-2 aspect-[2/1] md:col-span-1 md:aspect-square"
+                  : "aspect-square"
               }`}
             >
               <Image

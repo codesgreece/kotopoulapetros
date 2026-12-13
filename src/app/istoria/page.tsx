@@ -34,13 +34,13 @@ export default function IstoriaPage() {
             </span>
           </h1>
 
-          <div className="relative my-8 overflow-hidden rounded-[10px] border-[8px] border-[#efe2c8] shadow-[0_12px_32px_rgba(0,0,0,0.18)]">
+          <div className="relative my-8 overflow-hidden rounded-[4px] border-[10px] border-[#f4e8d0] shadow-[0_12px_32px_rgba(0,0,0,0.18)]">
             <Image
-              src="/images/history-shop.jpg"
+              src="/images/history-shop-vintage.jpg"
               alt="Το κατάστημα Ψητά Κοτόπουλα Πέτρος"
               width={1024}
               height={1024}
-              className="h-auto w-full object-cover grayscale-[0.3]"
+              className="h-auto w-full object-cover"
               priority
             />
           </div>
@@ -55,10 +55,10 @@ export default function IstoriaPage() {
           </div>
 
           <div className="mt-10 grid gap-4 sm:grid-cols-2">
-            <article className="overflow-hidden rounded-[10px] border border-gold/30 bg-warm-black">
-              <div className="relative aspect-[16/10]">
+            <article className="overflow-hidden rounded-[12px] border border-bright-yellow/35 bg-warm-black">
+              <div className="relative aspect-square">
                 <Image
-                  src="/images/history-lemon-sauce.png"
+                  src="/images/card-lemonato.jpg"
                   alt={history.lemonato.title}
                   fill
                   className="object-cover"
@@ -74,10 +74,10 @@ export default function IstoriaPage() {
                 </p>
               </div>
             </article>
-            <article className="overflow-hidden rounded-[10px] border border-gold/30 bg-warm-black">
-              <div className="relative aspect-[16/10]">
+            <article className="overflow-hidden rounded-[12px] border border-bright-yellow/35 bg-warm-black">
+              <div className="relative aspect-square">
                 <Image
-                  src="/images/sauce-petros.jpg"
+                  src="/images/card-sauce.jpg"
                   alt={history.sauce.title}
                   fill
                   className="object-cover"

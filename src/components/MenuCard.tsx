@@ -22,22 +22,22 @@ export default function MenuCard({ category, index = 0 }: Props) {
     >
       <Link
         href={category.href}
-        className="group flex h-full flex-col items-center text-center focus-ring rounded-[10px]"
+        className="group flex h-full flex-col items-center text-center focus-ring rounded-[12px]"
       >
-        <div className="relative aspect-square w-full overflow-hidden rounded-[12px] border border-gold/30 bg-surface shadow-[0_10px_28px_rgba(0,0,0,0.28)]">
+        <div className="gold-frame relative aspect-square w-full overflow-hidden rounded-[12px] bg-surface">
           <Image
             src={category.image}
             alt={category.alt}
             fill
-            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 14vw"
-            className="object-cover object-center transition duration-500 ease-out group-hover:scale-[1.05]"
+            sizes="(max-width: 640px) 46vw, (max-width: 1024px) 22vw, 12vw"
+            className="object-cover object-center transition duration-500 ease-out group-hover:scale-[1.06]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-warm-black/35 to-transparent opacity-60" />
+          <div className="absolute inset-0 bg-gradient-to-t from-warm-black/40 via-transparent to-transparent opacity-70" />
         </div>
-        <div className="mt-4 text-bright-yellow">
+        <div className="mt-3.5 text-bright-yellow transition group-hover:scale-105">
           <MenuCategoryIcon icon={category.icon} className="mx-auto h-7 w-7" />
         </div>
-        <h3 className="mt-2 font-sans text-sm font-semibold tracking-wide text-brand-white md:text-[0.95rem]">
+        <h3 className="mt-2 max-w-[9.5rem] font-sans text-[0.82rem] font-semibold leading-snug tracking-wide text-brand-white md:text-sm">
           {category.title}
         </h3>
       </Link>

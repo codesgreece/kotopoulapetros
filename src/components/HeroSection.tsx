@@ -21,28 +21,32 @@ export default function HeroSection() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[68%_center] md:object-[75%_center]"
+          className="scale-[1.02] object-cover object-[70%_42%] md:object-[78%_40%]"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-warm-black via-warm-black/80 to-warm-black/15 md:via-warm-black/65 md:to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-warm-black via-transparent to-warm-black/45" />
+        <div className="absolute inset-0 bg-[linear-gradient(105deg,rgba(16,13,11,0.92)_0%,rgba(16,13,11,0.72)_42%,rgba(16,13,11,0.28)_68%,rgba(16,13,11,0.12)_100%)]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-warm-black via-transparent to-warm-black/55" />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-warm-black to-transparent" />
       </div>
 
-      <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-7xl items-center px-4 pb-28 pt-28 md:px-8">
-        <div className="grid w-full items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
+      <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-7xl items-center px-4 pb-32 pt-28 md:px-8">
+        <div className="grid w-full items-center gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
           <div className="max-w-2xl">
-            <p className="font-sans text-xs font-semibold tracking-[0.22em] text-brand-white/85 md:text-sm">
+            <p className="font-sans text-[0.7rem] font-semibold tracking-[0.28em] text-brand-white/90 md:text-xs">
               {hero.overline}
             </p>
-            <h1 className="mt-4 font-display text-4xl leading-[1.1] text-brand-white sm:text-5xl md:text-6xl lg:text-[3.6rem]">
-              {hero.headlineBefore}
-              <span className="font-hand text-bright-yellow not-italic md:text-[1.15em]">
-                {hero.headlineYear}
+            <h1 className="mt-5 font-display text-[2.55rem] leading-[1.08] text-brand-white sm:text-5xl md:text-6xl lg:text-[3.75rem]">
+              <span className="block">Αυθεντική γεύση</span>
+              <span className="mt-1 block">
+                από το{" "}
+                <span className="font-hand text-[1.18em] text-bright-yellow not-italic">
+                  {hero.headlineYear}
+                </span>
               </span>
             </h1>
-            <p className="mt-5 max-w-lg font-sans text-base leading-relaxed text-brand-white/85 md:text-lg">
+            <p className="mt-6 max-w-md font-sans text-[0.98rem] leading-relaxed text-brand-white/88 md:text-lg">
               {hero.body}
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a
                 href={`tel:${siteConfig.phones[0].tel}`}
                 className="btn-primary focus-ring"
@@ -57,19 +61,21 @@ export default function HeroSection() {
             </div>
           </div>
 
-          <div className="hidden justify-end lg:flex">
-            <LaurelBadge year={siteConfig.foundedYear} />
+          <div className="flex justify-center lg:justify-end lg:pr-6">
+            <div className="hidden sm:block">
+              <LaurelBadge year={siteConfig.foundedYear} />
+            </div>
           </div>
         </div>
       </div>
 
       <div
-        className="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2"
+        className="absolute bottom-10 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2.5"
         aria-hidden
       >
-        <span className="h-2 w-2 rounded-full bg-bright-yellow" />
-        <span className="h-2 w-2 rounded-full bg-brand-white/35" />
-        <span className="h-2 w-2 rounded-full bg-brand-white/35" />
+        <span className="h-2 w-2 rounded-full bg-bright-yellow shadow-[0_0_10px_rgba(255,196,0,0.55)]" />
+        <span className="h-2 w-2 rounded-full bg-brand-white/30" />
+        <span className="h-2 w-2 rounded-full bg-brand-white/30" />
       </div>
     </section>
   );

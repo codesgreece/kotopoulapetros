@@ -7,60 +7,122 @@ export default function LaurelBadge({
 }) {
   return (
     <div
-      className={`relative flex h-36 w-36 items-center justify-center md:h-44 md:w-44 ${className}`}
+      className={`relative flex h-40 w-40 items-center justify-center md:h-52 md:w-52 ${className}`}
       aria-hidden
     >
-      <svg viewBox="0 0 200 200" className="absolute inset-0 h-full w-full">
+      <svg
+        viewBox="0 0 240 240"
+        className="absolute inset-0 h-full w-full drop-shadow-[0_8px_24px_rgba(0,0,0,0.45)]"
+      >
         <defs>
-          <linearGradient id="laurelGold" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#FFE08A" />
-            <stop offset="50%" stopColor="#FFC400" />
-            <stop offset="100%" stopColor="#C99600" />
+          <linearGradient id="laurelGold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#FFF0B3" />
+            <stop offset="35%" stopColor="#FFC400" />
+            <stop offset="70%" stopColor="#E5A900" />
+            <stop offset="100%" stopColor="#B8860B" />
           </linearGradient>
+          <radialGradient id="laurelGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#FFC400" stopOpacity="0.18" />
+            <stop offset="100%" stopColor="#FFC400" stopOpacity="0" />
+          </radialGradient>
         </defs>
+
+        <circle cx="120" cy="120" r="110" fill="url(#laurelGlow)" />
         <circle
-          cx="100"
-          cy="100"
-          r="78"
+          cx="120"
+          cy="120"
+          r="72"
+          fill="none"
+          stroke="url(#laurelGold)"
+          strokeWidth="1.5"
+          opacity="0.65"
+        />
+        <circle
+          cx="120"
+          cy="120"
+          r="66"
+          fill="none"
+          stroke="url(#laurelGold)"
+          strokeWidth="0.75"
+          opacity="0.4"
+          strokeDasharray="2 4"
+        />
+
+        {/* Left branch */}
+        <g fill="url(#laurelGold)" stroke="url(#laurelGold)" strokeWidth="1.2">
+          <path
+            d="M108 178 C70 160 48 128 52 86"
+            fill="none"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+          {[
+            [78, 168, -48],
+            [68, 152, -40],
+            [60, 136, -32],
+            [55, 120, -24],
+            [54, 104, -16],
+            [56, 90, -8],
+            [62, 78, 4],
+          ].map(([cx, cy, rot], i) => (
+            <ellipse
+              key={`l-${i}`}
+              cx={cx}
+              cy={cy}
+              rx="11"
+              ry="5"
+              transform={`rotate(${rot} ${cx} ${cy})`}
+            />
+          ))}
+        </g>
+
+        {/* Right branch */}
+        <g fill="url(#laurelGold)" stroke="url(#laurelGold)" strokeWidth="1.2">
+          <path
+            d="M132 178 C170 160 192 128 188 86"
+            fill="none"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+          {[
+            [162, 168, 48],
+            [172, 152, 40],
+            [180, 136, 32],
+            [185, 120, 24],
+            [186, 104, 16],
+            [184, 90, 8],
+            [178, 78, -4],
+          ].map(([cx, cy, rot], i) => (
+            <ellipse
+              key={`r-${i}`}
+              cx={cx}
+              cy={cy}
+              rx="11"
+              ry="5"
+              transform={`rotate(${rot} ${cx} ${cy})`}
+            />
+          ))}
+        </g>
+
+        {/* Ribbon bow at bottom */}
+        <path
+          d="M104 182 C112 174 128 174 136 182 C128 188 112 188 104 182Z"
+          fill="url(#laurelGold)"
+        />
+        <path
+          d="M100 184 L88 196 M140 184 L152 196"
           fill="none"
           stroke="url(#laurelGold)"
           strokeWidth="2"
-          opacity="0.55"
+          strokeLinecap="round"
         />
-        {/* Left laurel */}
-        <g fill="none" stroke="url(#laurelGold)" strokeWidth="2.2" strokeLinecap="round">
-          <path d="M88 155 C55 140 42 110 48 78" />
-          <path d="M72 145 C58 136 52 120 54 104" />
-          <path d="M66 132 C54 124 50 112 52 98" />
-          <path d="M62 118 C52 112 50 100 54 88" />
-          <path d="M60 104 C52 98 52 88 58 78" />
-          <path d="M62 90 C56 86 56 78 62 70" />
-        </g>
-        {/* Right laurel */}
-        <g fill="none" stroke="url(#laurelGold)" strokeWidth="2.2" strokeLinecap="round">
-          <path d="M112 155 C145 140 158 110 152 78" />
-          <path d="M128 145 C142 136 148 120 146 104" />
-          <path d="M134 132 C146 124 150 112 148 98" />
-          <path d="M138 118 C148 112 150 100 146 88" />
-          <path d="M140 104 C148 98 148 88 142 78" />
-          <path d="M138 90 C144 86 144 78 138 70" />
-        </g>
-        <g fill="url(#laurelGold)">
-          <ellipse cx="58" cy="82" rx="7" ry="3.5" transform="rotate(-35 58 82)" />
-          <ellipse cx="54" cy="98" rx="7" ry="3.5" transform="rotate(-25 54 98)" />
-          <ellipse cx="54" cy="114" rx="7" ry="3.5" transform="rotate(-15 54 114)" />
-          <ellipse cx="60" cy="130" rx="7" ry="3.5" transform="rotate(-8 60 130)" />
-          <ellipse cx="142" cy="82" rx="7" ry="3.5" transform="rotate(35 142 82)" />
-          <ellipse cx="146" cy="98" rx="7" ry="3.5" transform="rotate(25 146 98)" />
-          <ellipse cx="146" cy="114" rx="7" ry="3.5" transform="rotate(15 146 114)" />
-          <ellipse cx="140" cy="130" rx="7" ry="3.5" transform="rotate(8 140 130)" />
-        </g>
       </svg>
-      <div className="relative z-10 px-3 text-center">
-        <p className="font-sans text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-bright-yellow">
+
+      <div className="relative z-10 px-4 text-center">
+        <p className="font-sans text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-bright-yellow">
           Από το
         </p>
-        <p className="mt-1 font-display text-3xl text-bright-yellow md:text-4xl">
+        <p className="mt-1 font-display text-4xl leading-none text-bright-yellow md:text-5xl">
           {year}
         </p>
       </div>
