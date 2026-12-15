@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { Phone } from "lucide-react";
 import { motion } from "framer-motion";
+import OccasionIcon from "@/components/OccasionIcon";
 import { siteConfig } from "@/lib/site-config";
 
 export default function OccasionsSection() {
@@ -46,26 +46,17 @@ export default function OccasionsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: index * 0.05 }}
-              className="group overflow-hidden rounded-[12px] border border-bright-yellow/25 bg-surface shadow-[0_12px_32px_rgba(0,0,0,0.28)]"
+              className="group flex h-full flex-col rounded-[12px] border border-bright-yellow/25 bg-surface px-5 py-7 text-center shadow-[0_12px_32px_rgba(0,0,0,0.28)] transition duration-300 hover:-translate-y-1 hover:border-bright-yellow/45"
             >
-              <div className="relative aspect-[4/3] overflow-hidden">
-                <Image
-                  src={occasion.image}
-                  alt={occasion.alt}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  className="object-cover transition duration-500 group-hover:scale-[1.04]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-warm-black/75 via-warm-black/15 to-transparent" />
+              <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-bright-yellow/40 bg-bright-yellow/10 text-bright-yellow transition group-hover:bg-bright-yellow/15">
+                <OccasionIcon name={occasion.icon} className="h-9 w-9" />
               </div>
-              <div className="px-4 py-5 md:px-5">
-                <h3 className="font-display text-xl text-bright-yellow">
-                  {occasion.title}
-                </h3>
-                <p className="mt-2 font-sans text-sm leading-relaxed text-muted">
-                  {occasion.text}
-                </p>
-              </div>
+              <h3 className="font-display text-xl text-bright-yellow">
+                {occasion.title}
+              </h3>
+              <p className="mt-3 flex-1 font-sans text-sm leading-relaxed text-muted">
+                {occasion.text}
+              </p>
             </motion.article>
           ))}
         </div>
