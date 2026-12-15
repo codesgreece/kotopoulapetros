@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Bike, Phone } from "lucide-react";
 import { motion } from "framer-motion";
 import { siteConfig } from "@/lib/site-config";
@@ -8,16 +9,25 @@ const platforms = [
   {
     name: "efood",
     href: siteConfig.delivery.efoodUrl,
+    logo: "/images/delivery/efood-wordmark.png",
+    logoWidth: 120,
+    logoHeight: 36,
     className: "bg-[#E4002B] hover:bg-[#c90026]",
   },
   {
     name: "Wolt",
     href: siteConfig.delivery.woltUrl,
+    logo: "/images/delivery/wolt-wordmark.png",
+    logoWidth: 100,
+    logoHeight: 36,
     className: "bg-[#009DE0] hover:bg-[#0088c2]",
   },
   {
     name: "BOX",
     href: siteConfig.delivery.boxUrl,
+    logo: "/images/delivery/box-mark.png",
+    logoWidth: 44,
+    logoHeight: 44,
     className: "bg-[#FF6A00] hover:bg-[#e05a00]",
   },
 ] as const;
@@ -82,9 +92,26 @@ export default function PhoneOrderSection() {
           <div className="flex flex-col gap-3">
             {platforms.map((platform) => {
               const disabled = !platform.href;
-              const className = `flex min-h-[3.15rem] items-center justify-between rounded-[8px] px-5 font-sans text-[0.95rem] font-bold tracking-wide text-white transition focus-ring ${platform.className} ${
-                disabled ? "cursor-not-allowed opacity-85" : "hover:-translate-y-0.5"
+              const className = `flex min-h-[3.35rem] items-center justify-between rounded-[8px] px-5 transition focus-ring ${platform.className} ${
+                disabled
+                  ? "cursor-not-allowed opacity-85"
+                  : "hover:-translate-y-0.5"
               }`;
+
+              const content = (
+                <>
+                  <Image
+                    src={platform.logo}
+                    alt={platform.name}
+                    width={platform.logoWidth}
+                    height={platform.logoHeight}
+                    className="h-8 w-auto object-contain object-left md:h-9"
+                  />
+                  <span aria-hidden className="text-lg font-bold text-white">
+                    ›
+                  </span>
+                </>
+              );
 
               if (disabled) {
                 return (
@@ -94,10 +121,7 @@ export default function PhoneOrderSection() {
                     aria-disabled="true"
                     title="Το link θα προστεθεί όταν δοθεί η επίσημη διεύθυνση"
                   >
-                    {platform.name}
-                    <span aria-hidden className="text-lg">
-                      ›
-                    </span>
+                    {content}
                   </span>
                 );
               }
@@ -110,10 +134,7 @@ export default function PhoneOrderSection() {
                   rel="noopener noreferrer"
                   className={className}
                 >
-                  {platform.name}
-                  <span aria-hidden className="text-lg">
-                    ›
-                  </span>
+                  {content}
                 </a>
               );
             })}
