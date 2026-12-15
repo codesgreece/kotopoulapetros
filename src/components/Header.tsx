@@ -25,7 +25,7 @@ export default function Header() {
         "home",
         "istoria",
         "katalogos",
-        "fotografies",
+        "peristaseis",
         "epikoinonia",
       ] as const;
       let current: string = "home";

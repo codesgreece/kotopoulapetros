@@ -1,8 +1,8 @@
 import ContactFooter from "@/components/ContactFooter";
-import GallerySection from "@/components/GallerySection";
 import HeroSection from "@/components/HeroSection";
 import HistorySection from "@/components/HistorySection";
 import MenuSection from "@/components/MenuSection";
+import OccasionsSection from "@/components/OccasionsSection";
 import PhoneOrderSection from "@/components/PhoneOrderSection";
 
 export default function HomePage() {
@@ -11,7 +11,7 @@ export default function HomePage() {
       <HeroSection />
       <HistorySection />
       <MenuSection />
-      <GallerySection />
+      <OccasionsSection />
       <PhoneOrderSection />
       <ContactFooter />
     </>

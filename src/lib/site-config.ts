@@ -49,7 +49,7 @@ export const siteConfig = {
     { href: "/#home", label: "Αρχική", id: "home" },
     { href: "/#istoria", label: "Ιστορία", id: "istoria" },
     { href: "/#katalogos", label: "Μενού", id: "katalogos" },
-    { href: "/#fotografies", label: "Φωτογραφίες", id: "fotografies" },
+    { href: "/#peristaseis", label: "Περιστάσεις", id: "peristaseis" },
     { href: "/#epikoinonia", label: "Επικοινωνία", id: "epikoinonia" },
   ],
   hero: {
@@ -83,30 +83,34 @@ export const siteConfig = {
       text: "Το ξεχωριστό μας συνοδευτικό, που έχει γίνει μέρος της γευστικής ταυτότητας του Πέτρος.",
     },
   },
-  gallery: [
+  occasions: [
     {
-      src: "/images/menu-kotopoula-card.jpg",
-      alt: "Ψητό κοτόπουλο Πέτρος",
+      id: "oikogeneia",
+      title: "Οικογενειακό τραπέζι",
+      text: "Για το κυριακάτικο τραπέζι ή μια ήσυχη βραδιά στο σπίτι — ζουμερό κοτόπουλο που φέρνει όλους μαζί.",
+      image: "/images/menu-kotopoula-card.jpg",
+      alt: "Ψητό κοτόπουλο για οικογενειακό τραπέζι",
     },
     {
-      src: "/images/menu-merides-card.jpg",
-      alt: "Μερίδα κοτόπουλου",
+      id: "parea",
+      title: "Παρέα & βραδινή έξοδος",
+      text: "Μερίδες, ορεκτικά και η γνωστή μας γεύση — ιδανικά όταν μαζεύεστε με φίλους χωρίς άγχος.",
+      image: "/images/menu-merides-card.jpg",
+      alt: "Μερίδες κοτόπουλου για παρέα",
     },
     {
-      src: "/images/hero-chicken-grill.jpg",
-      alt: "Κοτόπουλο στη σχάρα με κάρβουνα",
+      id: "grafeio",
+      title: "Γραφείο & διάλειμμα",
+      text: "Γρήγορη τηλεφωνική παραγγελία για τη δουλειά — ζεστό φαγητό χωρίς να φύγετε από το γραφείο.",
+      image: "/images/menu-orektika-card.jpg",
+      alt: "Φαγητό για παραγγελία στο γραφείο",
     },
     {
-      src: "/images/menu-salates-card.jpg",
-      alt: "Φρέσκια σαλάτα",
-    },
-    {
-      src: "/images/menu-orektika-card.jpg",
-      alt: "Ορεκτικά",
-    },
-    {
-      src: "/images/card-sauce.jpg",
-      alt: "Σως Πέτρος",
+      id: "kyriaki",
+      title: "Κυριακή στο Νέο Κόσμο",
+      text: "Η γεύση της γειτονιάς από το 1975 — περάστε από τη Ρουμπέση ή παραγγείλτε από το σπίτι.",
+      image: "/images/hero-chicken-grill.jpg",
+      alt: "Κοτόπουλο στη σχάρα για την Κυριακή",
     },
   ],
 } as const;
